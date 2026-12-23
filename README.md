@@ -16,17 +16,40 @@ Unofficial port of Android 13 (LineageOS 20, Nexus 7 "deb" LTE build 2023-08-30)
 - SELinux permissive, no KCAL (color calibration)
 - No exFAT/NTFS in the kernel, FAT only
 
+## What you need
+
+- An ME302KL with an unlocked bootloader and TWRP 3.2.3 installed (SevenMaxs build, link in the 4PDA thread).
+- A Windows PC and a USB cable.
+- **Platform-Tools (adb and fastboot):** https://developer.android.com/tools/releases/platform-tools. Unpack it, for example, to `C:\platform-tools`.
+- **USB driver:** ASUS USB Driver (from the ASUS site) or the Google USB Driver (https://developer.android.com/studio/run/win-usb). Check: run `adb reboot bootloader`, Device Manager should show "Android Bootloader Interface" without a yellow mark. If it has one, install the driver manually (right click, Update driver, Let me pick from a list).
+- Battery charge of at least 25% is recommended.
+- A backup of your data and a TWRP backup of the current system. `system.img` is about 1.3 GB, leave room on your PC.
+
 ## Installation (Windows, fastboot + TWRP 3.2.3)
 
-1. Make a backup in TWRP.
-2. Flash the system image in TWRP 3.2.3.
-3. Flash the kernel: `fastboot flash boot boot_a13_v15.img` (or `duma-v15-AK3.zip` in TWRP). The warning about `super` is harmless
+1. Make a backup in TWRP (Backup).
+2. Flash `system.img` in TWRP.
+3. Flash the kernel: `adb reboot bootloader`, then `fastboot flash boot boot_a13_v15.img`. The warning about `super` is harmless. You can instead install `duma-v15-AK3.zip` from TWRP, but it has not been tested on the device.
 4. Boot into TWRP again and flash `duma_firmware_a13.zip` (needed for Wi-Fi, audio and sensors).
-5. Reboot. The first boot takes 2-3 minutes.
-6. For microSD: flash `duma_sdcard_fstab.zip` in TWRP (adds the slot to `fstab.flo`). Without it the kernel sees the card but Android does not
-7. Optional: flash `duma_device_name_v2.zip` to change the model name shown in Settings.
+5. For microSD flash `duma_sdcard_fstab.zip` (adds the slot to `fstab.flo`). Without it the kernel sees the card, but Android does not.
+6. Optional: `duma_device_name_v2.zip` to change the model name shown in Settings.
+7. Reboot. The first boot takes 2-3 minutes.
 
-Downloads are on the Releases page.
+Download files from the Releases page. SHA-256 checksums are in the release description. To check a file on Windows: `certutil -hashfile boot_a13_v15.img SHA256` (the value must match).
+
+## After the first boot
+
+- Do not interrupt the first boot, it takes 2-3 minutes.
+- microSD (FAT) appears in Settings, Storage after `duma_sdcard_fstab.zip` is installed. exFAT and NTFS cards are not readable by this kernel.
+- If the screen goes black with the backlight on, or blue stripes appear, press the power button briefly.
+- When reporting a problem in the 4PDA thread, attach `adb shell dmesg > dmesg.txt` and a screenshot. For a black screen take the log before pressing the power button.
+
+## Rollback
+
+- **Go back to the previous kernel:** `adb reboot bootloader`, then `fastboot flash boot boot_a13_v9.img` (from release v1.0) or another image you need, then `fastboot reboot`. The system is not touched, this is usually enough if the tablet does not boot with the new kernel.
+- **Go back to the previous system completely:** boot into TWRP (`adb reboot recovery`), choose Restore and the backup from step 1 of the installation.
+- **If nothing boots:** the bootloader and TWRP are not touched by the installation, so fastboot and TWRP stay available. Flash the last working `boot` image.
+- The microSD line in `fstab.flo` is harmless, there is no need to remove it (it disappears when `system.img` is flashed again).
 
 ## Changes in v15
 
@@ -57,7 +80,7 @@ Downloads are on the Releases page.
 **Not kernel**
 - `duma_device_name_v2.zip`: changes `ro.product.*.model` in all six `build.prop` files, including the two `odm` ones the old zip skipped.
 
-Display (`mdp4_*`) and camera code are unchanged.
+Display (`mdp4_*`) and camera code did not change in v10-v14. In the patch the display code comes from the duma kernel (ElementalX), not from the base flo kernel.
 
 ## Source code (GPL-2.0)
 
