@@ -38,7 +38,7 @@ The value must match the table.
 
 ## What you need
 
-- An **ME302KL** with an unlocked bootloader and a working TWRP for this model.
+- An **ME302KL** with an unlocked bootloader ([unlock instructions on 4PDA](https://4pda.to/forum/index.php?showtopic=545744&view=findpost&p=145549678)) and TWRP for this model: [ME302KL_TWRP-3.2.3.0-P by SevenMaxs](https://4pda.to/forum/dl/post/14429198/ME302KL_TWRP-3.2.3.0-P_by_SevenMaxs.zip) (link from the 4PDA forum, the site may ask you to sign in). The TWRP build belongs to its author, it is not part of this release.
 - A Windows PC and a USB cable.
 - **Platform-Tools** (adb and fastboot): https://developer.android.com/tools/releases/platform-tools
 - **USB driver:** ASUS USB Driver or the [Google USB Driver](https://developer.android.com/studio/run/win-usb). Check: run `adb reboot bootloader`; Device Manager should show "Android Bootloader Interface" without a yellow mark. If it has one, install the driver manually (Update driver, "Let me pick from a list").

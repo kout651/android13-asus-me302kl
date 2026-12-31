@@ -38,7 +38,7 @@ certutil -hashfile duma-v17-panel43-twrp.zip SHA256
 
 ## Что понадобится
 
-- **ME302KL** с разблокированным загрузчиком и рабочим TWRP для этой модели.
+- **ME302KL** с разблокированным загрузчиком ([инструкция по разблокировке на 4PDA](https://4pda.to/forum/index.php?showtopic=545744&view=findpost&p=145549678)) и TWRP для этой модели: [ME302KL_TWRP-3.2.3.0-P by SevenMaxs](https://4pda.to/forum/dl/post/14429198/ME302KL_TWRP-3.2.3.0-P_by_SevenMaxs.zip) (ссылка с форума 4PDA, сайт может попросить войти). Сборка TWRP принадлежит её автору и не входит в этот релиз.
 - Компьютер с Windows и кабель USB.
 - **Platform-Tools** (adb и fastboot): https://developer.android.com/tools/releases/platform-tools
 - **USB-драйвер:** ASUS USB Driver или [Google USB Driver](https://developer.android.com/studio/run/win-usb). Проверка: выполните `adb reboot bootloader`, в Диспетчере устройств должен появиться «Android Bootloader Interface» без жёлтого значка. Если значок есть, установите драйвер вручную («Обновить драйвер», «Выбрать из списка»).
